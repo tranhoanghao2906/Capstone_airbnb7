@@ -8,8 +8,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAppSelector } from "@/app/redux/hooks";
 
 export default function Sidebar() {
-//   const dispatch = useDispatch();
-//   const { user } = useAppSelector((state) => state.userSlice);
+  //   const dispatch = useDispatch();
+  //   const { user } = useAppSelector((state) => state.userSlice);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -26,38 +26,34 @@ export default function Sidebar() {
           <h2 className="sidebar-h2">airbnb</h2>
         </div>
         <ul className="sidebar-ul">
-          <Link href="/admin">
+          <Link href="/manager-user">
             <li
-              className={`sidebar-li ${
-                pathname === "/admin" ? "active" : ""
-              }`}
+              className={`sidebar-li ${pathname === "/manager-user" ? "active" : ""
+                }`}
             >
               <span className="sidebar-span">Quản lý người dùng</span>
             </li>
           </Link>
-          <Link href="/LocationPage">
+          <Link href="/manager-location">
             <li
-              className={`sidebar-li ${
-                pathname === "/LocationPage" ? "active" : ""
-              }`}
+              className={`sidebar-li ${pathname === "/manager-location" ? "active" : ""
+                }`}
             >
               <span className="sidebar-span">Quản lý thông tin vị trí</span>
             </li>
           </Link>
-          <Link href="/admin/rooms">
+          <Link href="/manager-room">
             <li
-              className={`sidebar-li ${
-                pathname === "/admin/rooms" ? "active" : ""
-              }`}
+              className={`sidebar-li ${pathname === "/manager-room" ? "active" : ""
+                }`}
             >
               <span className="sidebar-span">Quản lý phòng</span>
             </li>
           </Link>
-          <Link href="/ReservationPage">
+          <Link href="/manager-booking">
             <li
-              className={`sidebar-li ${
-                pathname === "/ReservationPage" ? "active" : ""
-              }`}
+              className={`sidebar-li ${pathname === "/manager-booking" ? "active" : ""
+                }`}
             >
               <span className="sidebar-span">Quản lý đặt phòng</span>
             </li>

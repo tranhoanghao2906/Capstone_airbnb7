@@ -1,6 +1,4 @@
 "use client";
-import Headers from "@/components/headers/Headers";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { apiLocations } from "./api/location/apiLocation";
 import { useRouter } from "next/navigation";
@@ -10,13 +8,14 @@ import {
 } from "./types/typeLocationPagination";
 import { useAppDispatch } from "./redux/hooks";
 import { setLocations } from "./redux/slices/location.slice";
+import Headers from "@/components/headers/Headers";
 
 export default function Home() {
   const [listLocation, setListLocation] =
     useState<TypeLocationPagination | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   const router = useRouter();
-
   const dispatch = useAppDispatch();
 
   useEffect(() => {
@@ -27,7 +26,15 @@ export default function Home() {
   }, []);
 
   const handlerNavigate = (id: number) => {
-    router.push(`location/${id}`);
+    router.push(`/location/${id}`);
+  };
+
+  const handleAdminAccess = () => {
+    router.push("/dashboard");
+  };
+
+  const handleUserAccess = () => {
+    // router.push("/(user)/dashboard");
   };
 
   const renderLocation = () => {
@@ -54,9 +61,34 @@ export default function Home() {
       );
     });
   };
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-5">
-      {renderLocation()}
+    <div className="min-h-screen bg-gray-50">
+      {/* <Headers /> */}
+      
+      {/* Navigation Buttons */}
+      <div className="flex justify-center gap-4 p-4 bg-white shadow-sm">
+        <button
+          onClick={handleUserAccess}
+          className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+        >
+          User Dashboard
+        </button>
+        <button
+          onClick={handleAdminAccess}
+          className="px-6 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+        >
+          Admin Dashboard
+        </button>
+      </div>
+
+      {/* Main Content */}
+      <div className="container mx-auto p-6">
+        <h1 className="text-3xl font-bold text-gray-800 mb-6">Welcome to Airbnb Clone</h1>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
+          {renderLocation()}
+        </div>
+      </div>
     </div>
   );
 }

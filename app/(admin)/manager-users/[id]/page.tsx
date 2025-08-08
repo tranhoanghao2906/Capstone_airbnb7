@@ -5,6 +5,7 @@ import { apiAdmin } from "../../../api/apiAdmin/apiAdmin";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 
 interface User {
   id: number;
@@ -36,6 +37,8 @@ export default function UserList() {
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const itemsPerPage = 100;
+  const param = useParams()
+  console.log(param)
 
   const [adminForm, setAdminForm] = useState<AdminForm>({
     name: "",
@@ -144,11 +147,11 @@ export default function UserList() {
 
   return (
     <div className="userlist-body">
-      <div className="userlist-main">
+      detail user
+      {/* <div className="userlist-main">
         <div className="userlist-header">
           <h1 className="userlist-h1">Quản lý Người dùng</h1>
           <div className="userlist-user-section">
-            {/* Hiển thị avatar của người dùng hiện tại nếu có */}
             {adminForm.avatar ? (
               <img
                 src={adminForm.avatar}
@@ -272,9 +275,9 @@ export default function UserList() {
             »
           </button>
         </div>
-      </div>
+      </div> */}
 
-      {showAddAdminModal && (
+      {/* {showAddAdminModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
           <div className="bg-white rounded-xl p-6 w-full max-w-md shadow-lg">
             <h2 className="text-xl font-bold mb-4">
@@ -317,7 +320,6 @@ export default function UserList() {
                 onChange={handleChange}
                 required
               />
-              {/* Mật khẩu chỉ bắt buộc khi thêm mới, không bắt buộc khi cập nhật */}
               <input
                 type="password"
                 placeholder="Mật khẩu"
@@ -360,7 +362,7 @@ export default function UserList() {
             </form>
           </div>
         </div>
-      )}
+      )} */}
 
       <ToastContainer position="top-right" autoClose={2000} />
     </div>

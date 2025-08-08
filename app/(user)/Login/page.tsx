@@ -5,9 +5,9 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Link from "next/link";
 import { LiaAirbnb } from "react-icons/lia";
-import { useAppDispatch, useAppSelector } from "../redux/hooks";
-import { loginStart, loginSuccess, loginFailure } from "../redux/slices/auth.slice";
-import { authService } from "../api/auth/authService";
+import { useAppDispatch, useAppSelector } from "../../redux/hooks";
+import { loginStart, loginSuccess, loginFailure } from "../../redux/slices/auth.slice";
+import { authService } from "../../api/auth/authService";
 
 interface LoginForm {
   email: string;

@@ -1,35 +1,16 @@
 'use client'
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { apiAdmin } from "../api/apiAdmin/apiAdmin";
-import { TUser } from "../types/typeUser";
-import { useAppSelector } from "../redux/hooks";
+import { apiAdmin } from "../../api/apiAdmin/apiAdmin";
+import { TUser } from "../../types/typeUser";
+import { useAppSelector } from "../../redux/hooks";
+import { useRouter } from "next/navigation";
 
-
-// const Sidebar = () => (
-//   <aside className="bg-[#3b2322] text-white w-full md:w-64 min-h-screen flex flex-col p-4 gap-2">
-//     <button className="flex items-center gap-2 px-3 py-2 rounded bg-white/10 text-blue-200 font-semibold">
-//       <span className="text-lg">👤</span>
-//       Quản lý người dùng
-//     </button>
-//     <button className="flex items-center gap-2 px-3 py-2 rounded hover:bg-white/10">
-//       <span className="text-lg">📍</span>
-//       Quản lý vị trí
-//     </button>
-//     <button className="flex items-center gap-2 px-3 py-2 rounded hover:bg-white/10">
-//       <span className="text-lg">🏠</span>
-//       Quản lý Room
-//     </button>
-//     <button className="flex items-center gap-2 px-3 py-2 rounded hover:bg-white/10">
-//       <span className="text-lg">📖</span>
-//       Quản lý Booking
-//     </button>
-//   </aside>
-// );
-
-const AdminPage = () => {
+const AdminDashboard = () => {
   const [listUser, setListUser] = useState<TUser[]>([])
-  const {isLoading} = useAppSelector(state => state.loading)
+  const { isLoading } = useAppSelector(state => state.loading)
+  const router = useRouter();
+
   useEffect(() => {
     apiAdmin.apiGetAllUser(1, 10, "")
       .then((res) => {
@@ -39,26 +20,60 @@ const AdminPage = () => {
       })
   }, [])
 
+  const handlerEditUser = () => {
+    // Handle edit user
+  }
+
   return (
     <div className="flex min-h-screen bg-[#f7f6f4]">
-      {/* Sidebar */}
-      {/* <div className="hidden md:block w-64"><Sidebar /></div>
-      <div className="md:hidden fixed top-0 left-0 z-20"><Sidebar /></div> */}
       {/* Main content */}
       <div className="flex-1 flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between bg-[#3b2322] text-white px-8 py-4">
-          <button className="md:hidden text-2xl mr-4">☰</button>
-          <div></div>
+          <button 
+            onClick={() => router.push("/")}
+            className="text-white hover:text-gray-300"
+          >
+            ← Back to Home
+          </button>
           <div className="flex items-center gap-2">
-            <Image src="/erjhhy.jpg" alt="avatar" width={40} height={40} className="rounded-full object-cover" />
-            <span className="font-bold">ERJHHY</span>
+            <Image src="/R.jpeg" alt="avatar" width={40} height={40} className="rounded-full object-cover" />
+            <span className="font-bold">ADMIN</span>
           </div>
         </div>
+        
+        {/* Navigation */}
+        <div className="flex justify-center gap-4 p-4 bg-white shadow-sm">
+          <button
+            onClick={() => router.push("manager-users")}
+            className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+          >
+            Manage Users
+          </button>
+          <button
+            onClick={() => router.push("manager-location")}
+            className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors"
+          >
+            Manage Locations
+          </button>
+          <button
+            onClick={() => router.push("manager-rooms")}
+            className="px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition-colors"
+          >
+            Manage Rooms
+          </button>
+          <button
+            onClick={() => router.push("manager-booking-room")}
+            className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors"
+          >
+            Manage Bookings
+          </button>
+        </div>
+
         {/* Content */}
         <div className="p-8 flex-1">
           <div className="flex justify-between items-center mb-6">
-            <h1 className="text-3xl font-bold text-[#3b2322]">Quản lý User</h1>
+            <h1 className="text-3xl font-bold text-[#3b2322]">Admin Dashboard</h1>
             <button className="bg-[#ff8686] text-white px-4 py-2 rounded font-semibold hover:bg-[#ff5c5c]">+ Thêm người dùng</button>
           </div>
           <input
@@ -70,7 +85,7 @@ const AdminPage = () => {
             <table className="min-w-full text-left">
               <thead className="bg-[#f7f6f4]">
                 <tr>
-                  <th className="py-3 px-4">Nã ID</th>
+                  <th className="py-3 px-4">Mã ID</th>
                   <th className="py-3 px-4">Username</th>
                   <th className="py-3 px-4">Birthday</th>
                   <th className="py-3 px-4">Email</th>
@@ -80,7 +95,6 @@ const AdminPage = () => {
               </thead>
               <tbody>
                 {listUser.map((user) => {
-                  console.log(user)
                   return <tr key={user.id} className="border-t hover:bg-gray-50">
                     <td className="py-3 px-4 font-semibold">{user.id}</td>
                     <td className="py-3 px-4 flex items-center gap-2">
@@ -95,7 +109,7 @@ const AdminPage = () => {
                     <td className="py-3 px-4 underline text-blue-700">{user.email}</td>
                     <td className="py-3 px-4 font-bold" style={{ color: user.role === "ADMIN" ? "#ff0000" : "#009900" }}>{user.role}</td>
                     <td className="py-3 px-4 flex gap-3 text-xl">
-                      <button title="Sửa"><span>✏️</span></button>
+                      <button onClick={handlerEditUser} title="Sửa"><span>✏️</span></button>
                       <button title="Xóa"><span>🗑️</span></button>
                     </td>
                   </tr>
@@ -109,4 +123,4 @@ const AdminPage = () => {
   );
 };
 
-export default AdminPage;
+export default AdminDashboard;
